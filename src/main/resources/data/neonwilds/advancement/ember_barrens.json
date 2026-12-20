@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:magma_cream"
+    },
+    "title": {
+      "text": "Ashes to Ashes"
+    },
+    "description": {
+      "text": "Survive your first glimpse of the Ember Barrens."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "neonwilds:first_step",
+  "criteria": {
+    "found_barrens": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "location": {
+          "biome": "neonwilds:ember_barrens"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "found_barrens"
+    ]
+  ]
+}
