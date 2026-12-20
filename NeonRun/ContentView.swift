@@ -11,71 +11,69 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(red: 0.10, green: 0.14, blue: 0.20), Color(red: 0.06, green: 0.09, blue: 0.14)], startPoint: .top, endPoint: .bottom)
+            SpriteView(scene: game)
                 .ignoresSafeArea()
+                .onReceive(game.scorePublisher) { score = $0 }
+                .onReceive(game.gameOverPublisher) {
+                    isRunning = false
+                    isGameOver = true
+                    if score > best {
+                        best = score
+                        UserDefaults.standard.set(score, forKey: "neonrun.best")
+                    }
+                }
+                .onReceive(game.startedPublisher) { isRunning = true; isGameOver = false }
+
             VStack(spacing: 0) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("UPWARD").font(.system(size: 25, weight: .black, design: .rounded)).tracking(2).foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
-                        Text("A LITTLE PIXEL ADVENTURE").font(.system(size: 9, weight: .bold)).tracking(1.4).foregroundStyle(.white.opacity(0.55))
+                        Text("A LITTLE PIXEL ADVENTURE").font(.system(size: 9, weight: .bold)).tracking(1.4).foregroundStyle(.white.opacity(0.65))
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
-                        Text("BEST").font(.system(size: 9, weight: .bold)).tracking(2).foregroundStyle(.white.opacity(0.5))
+                        Text("BEST").font(.system(size: 9, weight: .bold)).tracking(2).foregroundStyle(.white.opacity(0.65))
                         Text("\(best)").font(.system(size: 22, weight: .black, design: .rounded)).foregroundStyle(.white)
                     }
                 }
-                .padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 10)
+                .padding(.horizontal, 22).padding(.top, 8)
 
                 HStack {
                     Label("\(score)m", systemImage: "mountain.2.fill")
                         .font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Color(red: 0.78, green: 0.86, blue: 0.65))
                     Spacer()
                     Text(isRunning ? "KEEP CLIMBING" : (isGameOver ? "TRY AGAIN" : "READY"))
-                        .font(.system(size: 10, weight: .heavy)).tracking(1.5).foregroundStyle(.white.opacity(0.6))
+                        .font(.system(size: 10, weight: .heavy)).tracking(1.5).foregroundStyle(.white.opacity(0.7))
                 }
-                .padding(.horizontal, 24).padding(.bottom, 8)
+                .padding(.horizontal, 24).padding(.top, 12)
 
-                SpriteView(scene: game)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
-                    .padding(.horizontal, 8)
-                    .overlay {
-                        if !isRunning {
-                            VStack(spacing: 12) {
-                                Text(isGameOver ? "GOOD TRY!" : "READY TO CLIMB?")
-                                    .font(.system(size: 20, weight: .black, design: .rounded))
-                                    .foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
-                                Text(isGameOver ? "You reached \(score)m" : "Jump from platform to platform")
-                                    .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.72))
-                                Button {
-                                    score = 0
-                                    game.start()
-                                } label: {
-                                    Text(isGameOver ? "PLAY AGAIN" : "START GAME")
-                                        .font(.system(size: 13, weight: .black)).tracking(1)
-                                        .foregroundStyle(Color(red: 0.12, green: 0.17, blue: 0.20))
-                                        .padding(.horizontal, 24).padding(.vertical, 12)
-                                        .background(Color(red: 0.78, green: 0.86, blue: 0.65), in: Capsule())
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            .padding(22)
-                            .background(Color(red: 0.10, green: 0.14, blue: 0.18).opacity(0.96), in: RoundedRectangle(cornerRadius: 18))
-                            .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.12), lineWidth: 1))
-                            .allowsHitTesting(true)
+                Spacer()
+
+                if !isRunning {
+                    VStack(spacing: 12) {
+                        Text(isGameOver ? "GOOD TRY!" : "READY TO CLIMB?")
+                            .font(.system(size: 20, weight: .black, design: .rounded))
+                            .foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
+                        Text(isGameOver ? "You reached \(score)m" : "Jump from platform to platform")
+                            .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.78))
+                        Button {
+                            score = 0
+                            game.start()
+                        } label: {
+                            Text(isGameOver ? "PLAY AGAIN" : "START GAME")
+                                .font(.system(size: 13, weight: .black)).tracking(1)
+                                .foregroundStyle(Color(red: 0.12, green: 0.17, blue: 0.20))
+                                .padding(.horizontal, 24).padding(.vertical, 12)
+                                .background(Color(red: 0.78, green: 0.86, blue: 0.65), in: Capsule())
                         }
+                        .buttonStyle(.plain)
                     }
-                    .onReceive(game.scorePublisher) { score = $0 }
-                    .onReceive(game.gameOverPublisher) {
-                        isRunning = false
-                        isGameOver = true
-                        if score > best {
-                            best = score
-                            UserDefaults.standard.set(score, forKey: "neonrun.best")
-                        }
-                    }
-                    .onReceive(game.startedPublisher) { isRunning = true; isGameOver = false }
+                    .padding(22)
+                    .background(Color(red: 0.10, green: 0.14, blue: 0.18).opacity(0.96), in: RoundedRectangle(cornerRadius: 18))
+                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.12), lineWidth: 1))
+                }
+
+                Spacer()
 
                 HStack(spacing: 14) {
                     controlButton(symbol: "arrow.left", label: "LEFT") { game.steer(-1) }
@@ -91,13 +89,14 @@ struct ContentView: View {
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 10)
+                .padding(.horizontal, 16).padding(.bottom, 8)
                 Text("LEFT / RIGHT TO MOVE   •   JUMP TO HOP")
-                    .font(.system(size: 9, weight: .bold)).tracking(1.1).foregroundStyle(.white.opacity(0.42))
-                    .padding(.bottom, 8)
+                    .font(.system(size: 9, weight: .bold)).tracking(1.1).foregroundStyle(.white.opacity(0.58))
+                    .padding(.bottom, 12)
             }
         }
         .statusBarHidden()
+        .preferredColorScheme(.dark)
     }
 
     private func controlButton(symbol: String, label: String, action: @escaping () -> Void) -> some View {
@@ -124,6 +123,7 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
     private let cameraNode = SKCameraNode()
     private var running = false
     private var grounded = false
+    private var jumpQueued = false
     private var moveDirection: CGFloat = 0
     private var highestY: CGFloat = 100
     private var nextPlatformY: CGFloat = 100
@@ -160,6 +160,7 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         player.zPosition = 10
         player.physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: 31, height: 42))
         player.physicsBody?.allowsRotation = false
+        player.physicsBody?.usesPreciseCollisionDetection = true
         player.physicsBody?.linearDamping = 0
         player.physicsBody?.friction = 0
         player.physicsBody?.restitution = 0
@@ -198,6 +199,7 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         removeAction(forKey: "steerReset")
         running = true
         grounded = false
+        jumpQueued = false
         moveDirection = 0
         highestY = 145
         lastScore = -1
@@ -211,10 +213,21 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
     }
 
     func jump() {
-        guard running, grounded else { return }
-        player.physicsBody?.velocity.dy = 0
-        player.physicsBody?.applyImpulse(CGVector(dx: 0, dy: 370))
+        guard running else { return }
+        if grounded {
+            performJump()
+        } else {
+            // Buffer the tap so a press just before landing is not lost.
+            jumpQueued = true
+        }
+    }
+
+    private func performJump() {
+        guard running, let body = player.physicsBody else { return }
+        body.velocity.dy = 0
+        body.applyImpulse(CGVector(dx: 0, dy: 430))
         grounded = false
+        jumpQueued = false
     }
 
     func steer(_ direction: CGFloat) {
@@ -262,7 +275,10 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         let a = contact.bodyA.categoryBitMask
         let b = contact.bodyB.categoryBitMask
         if (a == playerCategory && b == platformCategory) || (b == playerCategory && a == platformCategory) {
-            if (player.physicsBody?.velocity.dy ?? 0) <= 0 { grounded = true }
+            if (player.physicsBody?.velocity.dy ?? 0) <= 0 {
+                grounded = true
+                if jumpQueued { performJump() }
+            }
         }
     }
 
