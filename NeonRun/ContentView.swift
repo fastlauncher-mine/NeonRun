@@ -1,12 +1,13 @@
 import SwiftUI
 import SpriteKit
+import Combine
 
 struct ContentView: View {
     @State private var score = 0
     @State private var best = UserDefaults.standard.integer(forKey: "neonrun.best")
     @State private var isGameOver = false
     @State private var isRunning = false
-    @State private var game = NeonScene()
+    @State private var game = NeonScene(size: CGSize(width: 390, height: 700))
 
     var body: some View {
         ZStack {
@@ -107,6 +108,7 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
     private var lastScoreTime: TimeInterval = 0
 
     override func didMove(to view: SKView) {
+        scaleMode = .resizeFill
         backgroundColor = SKColor(red: 0.025, green: 0.015, blue: 0.09, alpha: 1)
         physicsWorld.gravity = CGVector(dx: 0, dy: -16)
         physicsWorld.contactDelegate = self
