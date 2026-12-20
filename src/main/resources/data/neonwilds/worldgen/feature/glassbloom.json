@@ -1,7 +1,10 @@
 {
   "type": "minecraft:tree",
   "below_trunk_provider": {
-    "Name": "minecraft:dirt"
+    "type": "minecraft:simple",
+    "state": {
+      "id": "minecraft:dirt"
+    }
   },
   "decorators": [],
   "foliage_placer": {
@@ -11,7 +14,10 @@
     "radius": 3
   },
   "foliage_provider": {
-    "Name": "minecraft:cherry_leaves"
+    "type": "minecraft:simple",
+    "state": {
+      "id": "minecraft:cherry_leaves"
+    }
   },
   "ignore_vines": true,
   "minimum_size": {
@@ -27,6 +33,9 @@
     "height_rand_b": 1
   },
   "trunk_provider": {
-    "Name": "minecraft:cherry_log"
+    "type": "minecraft:simple",
+    "state": {
+      "id": "minecraft:cherry_log"
+    }
   }
 }
