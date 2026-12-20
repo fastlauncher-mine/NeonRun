@@ -2,9 +2,38 @@
   "has_precipitation": true,
   "temperature": 0.55,
   "downfall": 0.65,
-  "effects": {"fog_color":7128511,"water_color":4028437,"water_fog_color":2709759,"sky_color":8706559,"grass_color":6192328,"foliage_color":7118455,"mood_sound":{"sound":"minecraft:ambient.cave","tick_delay":7000,"block_search_extent":8,"offset":2.0}},
-  "spawners": {"ambient":[{"type":"minecraft:allay","weight":2,"minCount":1,"maxCount":1},{"type":"minecraft:glow_squid","weight":5,"minCount":1,"maxCount":2}],"creature":[{"type":"minecraft:fox","weight":8,"minCount":1,"maxCount":2},{"type":"minecraft:rabbit","weight":6,"minCount":2,"maxCount":3}]},
-  "spawn_costs": {},
-  "carvers": {},
-  "features": [[],[],[],[],[],[],["minecraft:ore_coal","minecraft:ore_iron","minecraft:ore_copper","minecraft:ore_lapis","minecraft:ore_diamond"],[],["minecraft:spring_water"],["minecraft:trees_birch","minecraft:trees_forest","minecraft:patch_grass","minecraft:flower_forest","minecraft:patch_tall_grass"],["minecraft:freeze_top_layer"]]
+  "attributes": {
+    "minecraft:visual/fog_color": "#6cbbbf",
+    "minecraft:visual/water_color": "#3d7c75",
+    "minecraft:visual/water_fog_color": "#295b5f",
+    "minecraft:visual/sky_color": "#84d0ff",
+    "minecraft:visual/grass_color": "#5e7d48",
+    "minecraft:visual/foliage_color": "#6c9277",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 7000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {"type":"minecraft:allay","weight":2,"count":1},
+            {"type":"minecraft:glow_squid","weight":5,"count": {"type":"minecraft:uniform","min_inclusive":1,"max_inclusive":2}}
+          ],
+          "creature": [
+            {"type":"minecraft:fox","weight":8,"count": {"type":"minecraft:uniform","min_inclusive":1,"max_inclusive":2}},
+            {"type":"minecraft:rabbit","weight":6,"count": {"type":"minecraft:uniform","min_inclusive":2,"max_inclusive":3}}
+          ]
+        }
+      }
+    }
+  },
+  "carvers": [],
+  "features": [[],[],[],[],[],[],[],[],[],[],[]]
 }
