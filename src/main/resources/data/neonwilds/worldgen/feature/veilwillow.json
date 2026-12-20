@@ -1,8 +1,7 @@
 {
   "type": "minecraft:tree",
   "below_trunk_provider": {
-    "type": "minecraft:simple_state_provider",
-    "state": "minecraft:mud"
+    "Name": "minecraft:mud"
   },
   "decorators": [
     {
@@ -17,8 +16,7 @@
     "radius": 3
   },
   "foliage_provider": {
-    "type": "minecraft:simple_state_provider",
-    "state": "minecraft:mangrove_leaves"
+    "Name": "minecraft:mangrove_leaves"
   },
   "ignore_vines": true,
   "minimum_size": {
@@ -34,7 +32,6 @@
     "height_rand_b": 2
   },
   "trunk_provider": {
-    "type": "minecraft:simple_state_provider",
-    "state": "minecraft:mangrove_log"
+    "Name": "minecraft:mangrove_log"
   }
 }
