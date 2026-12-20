@@ -265,15 +265,11 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
     }
 
     func jump() {
-        guard running, let body = player.physicsBody else { return }
+        guard running, player.physicsBody != nil else { return }
         if grounded {
-            performJump(extraBoost: 170)
-        } else if body.velocity.dy > 0 {
-            // A button press during ascent gives an immediate extra kick.
-            body.velocity.dy = min(body.velocity.dy + 190, 620)
-            jumpQueued = false
+            performJump(extraBoost: 120)
         } else {
-            // Pressing while descending queues a stronger hop for landing.
+            // Keep the tap until the next platform contact.
             jumpQueued = true
         }
     }
@@ -346,9 +342,11 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         guard (player.physicsBody?.velocity.dy ?? 0) <= 0 else { return }
         let platformBody = a == platformCategory ? contact.bodyA : contact.bodyB
         guard let platform = platformBody.node else { return }
-        let isBooster = platform.name == "platform.booster"
-        let extra: CGFloat = isBooster ? 260 : (jumpQueued ? 150 : 0)
-        performJump(extraBoost: extra)
+        grounded = true
+        if jumpQueued {
+            let extra: CGFloat = platform.name == "platform.booster" ? 260 : 150
+            performJump(extraBoost: extra)
+        }
         if platform.name == "platform.breakable" {
             platform.run(.sequence([
                 .wait(forDuration: 0.12),
