@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "text": "Beyond the Veil"
+    },
+    "description": {
+      "text": "Step into the hidden world of Veilreach."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered_veilreach": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "neonwilds:veilreach"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered_veilreach"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}
