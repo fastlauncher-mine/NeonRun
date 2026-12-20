@@ -12,9 +12,12 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            SpriteView(scene: game)
-                .ignoresSafeArea()
-                .onReceive(game.scorePublisher) { score = $0 }
+            GeometryReader { proxy in
+                SpriteView(scene: game)
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .onAppear { game.size = proxy.size }
+                    .onChange(of: proxy.size) { newSize in game.size = newSize }
+                    .onReceive(game.scorePublisher) { score = $0 }
                 .onReceive(game.gameOverPublisher) {
                     isRunning = false
                     isGameOver = true
@@ -23,7 +26,9 @@ struct ContentView: View {
                         UserDefaults.standard.set(score, forKey: "neonrun.best")
                     }
                 }
-                .onReceive(game.startedPublisher) { isRunning = true; isGameOver = false }
+                    .onReceive(game.startedPublisher) { isRunning = true; isGameOver = false }
+            }
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 HStack {
@@ -260,11 +265,15 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
     }
 
     func jump() {
-        guard running else { return }
+        guard running, let body = player.physicsBody else { return }
         if grounded {
-            performJump()
+            performJump(extraBoost: 170)
+        } else if body.velocity.dy > 0 {
+            // A button press during ascent gives an immediate extra kick.
+            body.velocity.dy = min(body.velocity.dy + 190, 620)
+            jumpQueued = false
         } else {
-            // Buffer the tap so a press just before landing is not lost.
+            // Pressing while descending queues a stronger hop for landing.
             jumpQueued = true
         }
     }
