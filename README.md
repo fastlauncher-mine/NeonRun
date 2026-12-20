@@ -1,30 +1,20 @@
-# Neonwilds
+# Neonwilds: Veilreach
 
-A Minecraft Java 26.3 + Fabric adventure mod. The old NeonRun iOS project has been replaced.
+A Minecraft Java 26.3 adventure dimension built with Fabric.
 
-## The idea
+## Explore the Veilreach
 
-Explore the **Veilreach**, a strange pocket dimension with three custom biomes:
+The Veilreach is a pocket world with three regions, each with its own atmosphere, terrain palette, natural resources and hostile or passive inhabitants.
 
-- **Ashen Fen** — silver reeds, black water, drifting embers and a muted, foggy atmosphere.
-- **Glassroot Grove** — pale crystal-root trees, luminous undergrowth and a cool blue-green haze.
-- **Ember Barrens** — scorched soil, glowing cracks and heat-shimmer colours.
+- **Ashen Fen** — dark wetlands with swamp vegetation, sugar cane, coal, iron and copper. Bats drift through the fog; witches and slimes make the waterline dangerous.
+- **Glassroot Grove** — pale woodland with birch and forest growth, flowers, grass, and deposits of lapis and diamond. Foxes and rabbits roam beneath the canopy; rare allays and glow squids add an otherworldly feel.
+- **Ember Barrens** — a scorched, dry region with dead bushes and fire patches. Magma cubes, blazes and skeletons patrol its mineral-rich ground.
 
-This first foundation adds the dimension and biome data. It is intentionally a small, clean starting point; custom blocks, mobs, structures, sounds and portal progression can be layered on next.
+The dimension uses a multi-noise biome source so the three regions are distributed through the world rather than being separate preset maps.
 
-## Build
+## Enter the dimension
 
-- Minecraft: 26.3
-- Loader: Fabric
-- Java: 25
-- Gradle: 9.6
-- Fabric Loom: 1.17
-
-Run `gradle build` (or use the included GitHub Actions workflow). The mod JAR is created in `build/libs/`.
-
-## Try the dimension
-
-After installing the built JAR in a Fabric 26.3 instance, create/load a world and run:
+Install the built JAR into a Fabric 26.3 instance, create or load a world, then use:
 
 ```mcfunction
 /execute in neonwilds:veilreach run tp @s 0 100 0
@@ -36,8 +26,22 @@ Return to the Overworld:
 /execute in minecraft:overworld run tp @s 0 120 0
 ```
 
-The biome data is part of the dimension's multi-noise biome source; travel around to find all three regions.
+Use Creative mode for initial exploration. World generation is data-driven and uses vanilla configured features and entities; the project does not yet add custom blocks, items, mobs, portals or structures.
 
-## Dependencies
+## Build
 
-Fabric Loader is required. Fabric API is included as a mod dependency for future gameplay features.
+- Minecraft: 26.3
+- Fabric Loader: 0.20.1
+- Fabric API: 0.168.0+26.3
+- Fabric Loom: 1.17
+- Gradle wrapper target: 9.6.0
+- Java: 25
+
+Run `gradle build`. The JAR is written to `build/libs/`. GitHub Actions is configured to build the project on pushes and pull requests.
+
+## Project layout
+
+- `src/main/java` — Fabric mod entrypoint
+- `src/main/resources/data/neonwilds/dimension` — Veilreach dimension
+- `src/main/resources/data/neonwilds/worldgen` — custom biome definitions
+- `.github/workflows/build.yml` — automated build
