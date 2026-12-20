@@ -9,37 +9,163 @@
         {
           "biome": "neonwilds:ashen_fen",
           "parameters": {
-            "temperature": [-0.45, 0.15],
-            "humidity": [0.35, 1.0],
-            "continentalness": [-1.0, 0.2],
-            "erosion": [-1.0, 0.45],
-            "depth": 0.0,
-            "weirdness": [-1.0, 0.0],
-            "offset": 0.0
+            "temperature": [
+              -0.45,
+              0.15
+            ],
+            "humidity": [
+              0.35,
+              1
+            ],
+            "continentalness": [
+              -1,
+              0.2
+            ],
+            "erosion": [
+              -1,
+              0.45
+            ],
+            "depth": 0,
+            "weirdness": [
+              -1,
+              0
+            ],
+            "offset": 0
           }
         },
         {
           "biome": "neonwilds:glassroot_grove",
           "parameters": {
-            "temperature": [-0.25, 0.45],
-            "humidity": [-0.1, 0.65],
-            "continentalness": [0.0, 0.75],
-            "erosion": [-0.2, 0.8],
-            "depth": 0.0,
-            "weirdness": [0.0, 1.0],
-            "offset": 0.0
+            "temperature": [
+              -0.25,
+              0.45
+            ],
+            "humidity": [
+              -0.1,
+              0.65
+            ],
+            "continentalness": [
+              0,
+              0.75
+            ],
+            "erosion": [
+              -0.2,
+              0.8
+            ],
+            "depth": 0,
+            "weirdness": [
+              0,
+              1
+            ],
+            "offset": 0
           }
         },
         {
           "biome": "neonwilds:ember_barrens",
           "parameters": {
-            "temperature": [0.45, 1.0],
-            "humidity": [-1.0, 0.1],
-            "continentalness": [-0.3, 1.0],
-            "erosion": [-1.0, 0.25],
-            "depth": 0.0,
-            "weirdness": [-0.3, 0.7],
-            "offset": 0.0
+            "temperature": [
+              0.45,
+              1
+            ],
+            "humidity": [
+              -1,
+              0.1
+            ],
+            "continentalness": [
+              -0.3,
+              1
+            ],
+            "erosion": [
+              -1,
+              0.25
+            ],
+            "depth": 0,
+            "weirdness": [
+              -0.3,
+              0.7
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "neonwilds:whispering_woods",
+          "parameters": {
+            "temperature": [
+              -0.8,
+              -0.25
+            ],
+            "humidity": [
+              0.15,
+              0.8
+            ],
+            "continentalness": [
+              -0.4,
+              0.3
+            ],
+            "erosion": [
+              -0.7,
+              0.2
+            ],
+            "depth": 0,
+            "weirdness": [
+              -0.8,
+              -0.15
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "neonwilds:sunlit_glade",
+          "parameters": {
+            "temperature": [
+              0.15,
+              0.65
+            ],
+            "humidity": [
+              0.25,
+              0.9
+            ],
+            "continentalness": [
+              -0.1,
+              0.8
+            ],
+            "erosion": [
+              0.25,
+              1
+            ],
+            "depth": 0,
+            "weirdness": [
+              0.2,
+              0.85
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "neonwilds:hollow_mines",
+          "parameters": {
+            "temperature": [
+              -0.2,
+              0.6
+            ],
+            "humidity": [
+              -0.4,
+              0.35
+            ],
+            "continentalness": [
+              -0.8,
+              0.15
+            ],
+            "erosion": [
+              -1,
+              -0.35
+            ],
+            "depth": 0,
+            "weirdness": [
+              -0.2,
+              0.35
+            ],
+            "offset": 0
           }
         }
       ]

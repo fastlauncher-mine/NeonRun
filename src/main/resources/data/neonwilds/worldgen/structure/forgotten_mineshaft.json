@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:mineshaft",
+  "biomes": [
+    "neonwilds:hollow_mines"
+  ],
+  "mineshaft_type": "normal",
+  "spawn_overrides": {},
+  "step": "underground_structures"
+}
