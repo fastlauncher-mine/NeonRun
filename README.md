@@ -4,13 +4,22 @@ A Minecraft Java 26.3 adventure dimension built with Fabric.
 
 ## Explore the Veilreach
 
-The Veilreach is a pocket world with three regions, each with its own atmosphere, terrain palette, natural resources and hostile or passive inhabitants.
+The Veilreach combines the original regions with three additional biomes:
 
-- **Ashen Fen** — dark wetlands with swamp vegetation, sugar cane, coal, iron and copper. Bats drift through the fog; witches and slimes make the waterline dangerous.
-- **Glassroot Grove** — pale woodland with birch and forest growth, flowers, grass, and deposits of lapis and diamond. Foxes and rabbits roam beneath the canopy; rare allays and glow squids add an otherworldly feel.
-- **Ember Barrens** — a scorched, dry region with dead bushes and fire patches. Magma cubes, blazes and skeletons patrol its mineral-rich ground.
+- **Ashen Fen** — foggy wetlands.
+- **Glassroot Grove** — a calmer, pale woodland.
+- **Ember Barrens** — scorched terrain.
+- **Whispering Woods** — a darker forest with hanging vines and Veilwillow trees.
+- **Sunlit Glade** — a bright, gentle region with Glassbloom trees.
+- **Hollow Mines** — a shadowy underground-themed region with bats and hostile cave creatures.
 
-The dimension uses a multi-noise biome source so the three regions are distributed through the world rather than being separate preset maps.
+The Veilwillow and Glassbloom are custom world-generation tree features, but currently reuse vanilla mangrove and cherry logs/leaves. They do not add new block IDs or custom textures.
+
+## Structures
+
+The Hollow Mines biome has a custom mineshaft structure entry and a dense structure placement. The biome tags also allow vanilla abandoned camps, plains villages, ruined portals and swamp huts to generate in selected Veilreach biomes.
+
+These are data-pack world-generation definitions. Actual in-game generation still needs to be checked in a Minecraft 26.3 client.
 
 ## Enter the dimension
 
@@ -26,7 +35,7 @@ Return to the Overworld:
 /execute in minecraft:overworld run tp @s 0 120 0
 ```
 
-Use Creative mode for initial exploration. World generation is data-driven and uses vanilla configured features and entities; the project does not yet add custom blocks, items, mobs, portals or structures.
+Use Creative mode for initial exploration.
 
 ## Build
 
@@ -34,14 +43,14 @@ Use Creative mode for initial exploration. World generation is data-driven and u
 - Fabric Loader: 0.20.1
 - Fabric API: 0.168.0+26.3
 - Fabric Loom: 1.17.21
-- Gradle wrapper target: 9.6.0
 - Java: 25
 
-Run `gradle build`. The JAR is written to `build/libs/`. GitHub Actions is configured to build the project on pushes and pull requests.
+Run `gradle build`. The JAR is written to `build/libs/`. GitHub Actions validates JSON syntax and builds the project on pushes and pull requests.
 
 ## Project layout
 
 - `src/main/java` — Fabric mod entrypoint
 - `src/main/resources/data/neonwilds/dimension` — Veilreach dimension
-- `src/main/resources/data/neonwilds/worldgen` — custom biome definitions
+- `src/main/resources/data/neonwilds/worldgen` — biome, feature and structure definitions
+- `src/main/resources/data/minecraft/tags/worldgen/biome/has_structure` — vanilla structure biome tags
 - `.github/workflows/build.yml` — automated build
