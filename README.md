@@ -33,7 +33,7 @@ Use Creative mode for initial exploration. World generation is data-driven and u
 - Minecraft: 26.3
 - Fabric Loader: 0.20.1
 - Fabric API: 0.168.0+26.3
-- Fabric Loom: 1.17
+- Fabric Loom: 1.17.21
 - Gradle wrapper target: 9.6.0
 - Java: 25
 
