@@ -11,113 +11,141 @@ struct ContentView: View {
     @State private var game = NeonScene(size: CGSize(width: 390, height: 700))
 
     var body: some View {
-        ZStack {
-            GeometryReader { proxy in
+        GeometryReader { proxy in
+            let wide = proxy.size.width >= 700
+            ZStack {
                 SpriteView(scene: game)
-                    .frame(width: proxy.size.width, height: proxy.size.height)
-                    .onAppear { game.size = proxy.size }
-                    .onChange(of: proxy.size) { newSize in game.size = newSize }
+                    .ignoresSafeArea()
+                    .onAppear {
+                        game.size = proxy.size
+                    }
+                    .onChange(of: proxy.size) { newSize in
+                        game.size = newSize
+                    }
                     .onReceive(game.scorePublisher) { score = $0 }
-                .onReceive(game.gameOverPublisher) {
-                    isRunning = false
-                    isGameOver = true
-                    if score > best {
-                        best = score
-                        UserDefaults.standard.set(score, forKey: "neonrun.best")
+                    .onReceive(game.gameOverPublisher) {
+                        isRunning = false
+                        isGameOver = true
+                        if score > best {
+                            best = score
+                            UserDefaults.standard.set(score, forKey: "neonrun.best")
+                        }
                     }
-                }
-                    .onReceive(game.startedPublisher) { isRunning = true; isGameOver = false }
-            }
-            .ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("UPWARD").font(.system(size: 25, weight: .black, design: .rounded)).tracking(2).foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
-                        Text("A LITTLE PIXEL ADVENTURE").font(.system(size: 9, weight: .bold)).tracking(1.4).foregroundStyle(.white.opacity(0.65))
+                    .onReceive(game.startedPublisher) {
+                        isRunning = true
+                        isGameOver = false
                     }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text("BEST").font(.system(size: 9, weight: .bold)).tracking(2).foregroundStyle(.white.opacity(0.65))
-                        Text("\(best)").font(.system(size: 22, weight: .black, design: .rounded)).foregroundStyle(.white)
+
+                VStack(spacing: 0) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("UPWARD")
+                                .font(.system(size: wide ? 32 : 25, weight: .black, design: .rounded))
+                                .tracking(2)
+                                .foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
+                            Text("A LITTLE PIXEL ADVENTURE")
+                                .font(.system(size: wide ? 11 : 9, weight: .bold))
+                                .tracking(1.4)
+                                .foregroundStyle(.white.opacity(0.65))
+                        }
+                        Spacer()
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text("BEST").font(.system(size: 10, weight: .bold)).tracking(2).foregroundStyle(.white.opacity(0.65))
+                            Text("\(best)").font(.system(size: 24, weight: .black, design: .rounded)).foregroundStyle(.white)
+                        }
                     }
-                }
-                .padding(.horizontal, 22).padding(.top, 8)
+                    .padding(.horizontal, wide ? 32 : 22)
+                    .padding(.top, 12)
 
-                HStack {
-                    Label("\(score)m", systemImage: "mountain.2.fill")
-                        .font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Color(red: 0.78, green: 0.86, blue: 0.65))
-                    Spacer()
-                    Text(isRunning ? "KEEP CLIMBING" : (isGameOver ? "TRY AGAIN" : "READY"))
-                        .font(.system(size: 10, weight: .heavy)).tracking(1.5).foregroundStyle(.white.opacity(0.7))
-                }
-                .padding(.horizontal, 24).padding(.top, 12)
+                    HStack {
+                        Label("\(score)m", systemImage: "mountain.2.fill")
+                            .font(.system(size: wide ? 20 : 16, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color(red: 0.78, green: 0.86, blue: 0.65))
+                        Spacer()
+                        Text(isRunning ? "KEEP CLIMBING" : (isGameOver ? "TRY AGAIN" : "READY"))
+                            .font(.system(size: 11, weight: .heavy))
+                            .tracking(1.5)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
+                    .padding(.horizontal, wide ? 34 : 24)
+                    .padding(.top, 12)
 
-                Spacer()
+                    Spacer(minLength: 12)
 
-                if !isRunning {
-                    VStack(spacing: 12) {
-                        Text(isGameOver ? "GOOD TRY!" : "READY TO CLIMB?")
-                            .font(.system(size: 20, weight: .black, design: .rounded))
-                            .foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
-                        Text(isGameOver ? "You reached \(score)m" : "Jump from platform to platform")
-                            .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.78))
-                        if isGameOver && canRevive {
+                    if !isRunning {
+                        VStack(spacing: 12) {
+                            Text(isGameOver ? "GOOD TRY!" : "READY TO CLIMB?")
+                                .font(.system(size: wide ? 26 : 20, weight: .black, design: .rounded))
+                                .foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
+                            Text(isGameOver ? "You reached \(score)m" : "Jump from platform to platform")
+                                .font(.system(size: wide ? 15 : 12, weight: .medium))
+                                .foregroundStyle(.white.opacity(0.78))
+                            if isGameOver && canRevive {
+                                Button {
+                                    canRevive = false
+                                    game.revive()
+                                } label: {
+                                    Text("REVIVE • REWARDED AD")
+                                        .font(.system(size: 13, weight: .black)).tracking(0.7)
+                                        .foregroundStyle(.white)
+                                        .padding(.horizontal, 22).padding(.vertical, 12)
+                                        .background(Color(red: 0.35, green: 0.49, blue: 0.40), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                Text("AD PLACEHOLDER • VIDEO REWARD")
+                                    .font(.system(size: 9, weight: .bold)).tracking(1)
+                                    .foregroundStyle(.white.opacity(0.48))
+                            }
                             Button {
-                                canRevive = false
-                                game.revive()
+                                score = 0
+                                canRevive = true
+                                game.start()
                             } label: {
-                                Text("REVIVE • REWARDED AD")
-                                    .font(.system(size: 12, weight: .black)).tracking(0.7)
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 20).padding(.vertical, 11)
-                                    .background(Color(red: 0.35, green: 0.49, blue: 0.40), in: Capsule())
+                                Text(isGameOver ? "PLAY AGAIN" : "START GAME")
+                                    .font(.system(size: 14, weight: .black)).tracking(1)
+                                    .foregroundStyle(Color(red: 0.12, green: 0.17, blue: 0.20))
+                                    .padding(.horizontal, 26).padding(.vertical, 13)
+                                    .background(Color(red: 0.78, green: 0.86, blue: 0.65), in: Capsule())
                             }
                             .buttonStyle(.plain)
-                            Text("AD PLACEHOLDER • VIDEO REWARD")
-                                .font(.system(size: 8, weight: .bold)).tracking(1)
-                                .foregroundStyle(.white.opacity(0.48))
                         }
-                        Button {
-                            score = 0
-                            canRevive = true
-                            game.start()
-                        } label: {
-                            Text(isGameOver ? "PLAY AGAIN" : "START GAME")
-                                .font(.system(size: 13, weight: .black)).tracking(1)
-                                .foregroundStyle(Color(red: 0.12, green: 0.17, blue: 0.20))
-                                .padding(.horizontal, 24).padding(.vertical, 12)
-                                .background(Color(red: 0.78, green: 0.86, blue: 0.65), in: Capsule())
+                        .padding(24)
+                        .frame(maxWidth: wide ? 460 : 360)
+                        .background(Color(red: 0.10, green: 0.14, blue: 0.18).opacity(0.96), in: RoundedRectangle(cornerRadius: 20))
+                        .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.12), lineWidth: 1))
+                    }
+
+                    Spacer(minLength: 12)
+
+                    HStack(spacing: wide ? 20 : 14) {
+                        controlButton(symbol: "arrow.left", label: "LEFT") { game.steer(-1) }
+                        controlButton(symbol: "arrow.right", label: "RIGHT") { game.steer(1) }
+                        Button { game.jump() } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "arrow.up").font(.system(size: 19, weight: .black))
+                                Text("JUMP").font(.system(size: 14, weight: .black)).tracking(1)
+                            }
+                            .foregroundStyle(Color(red: 0.13, green: 0.16, blue: 0.18))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: wide ? 70 : 58)
+                            .background(Color(red: 0.91, green: 0.68, blue: 0.39), in: RoundedRectangle(cornerRadius: 16))
                         }
                         .buttonStyle(.plain)
                     }
-                    .padding(22)
-                    .background(Color(red: 0.10, green: 0.14, blue: 0.18).opacity(0.96), in: RoundedRectangle(cornerRadius: 18))
-                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.12), lineWidth: 1))
-                }
+                    .frame(maxWidth: wide ? 620 : 560)
+                    .padding(.horizontal, wide ? 28 : 16)
+                    .padding(.bottom, 8)
 
-                Spacer()
-
-                HStack(spacing: 14) {
-                    controlButton(symbol: "arrow.left", label: "LEFT") { game.steer(-1) }
-                    controlButton(symbol: "arrow.right", label: "RIGHT") { game.steer(1) }
-                    Button { game.jump() } label: {
-                        HStack(spacing: 8) {
-                            Image(systemName: "arrow.up").font(.system(size: 18, weight: .black))
-                            Text("JUMP").font(.system(size: 13, weight: .black)).tracking(1)
-                        }
-                        .foregroundStyle(Color(red: 0.13, green: 0.16, blue: 0.18))
-                        .frame(maxWidth: .infinity).frame(height: 58)
-                        .background(Color(red: 0.91, green: 0.68, blue: 0.39), in: RoundedRectangle(cornerRadius: 16))
-                    }
-                    .buttonStyle(.plain)
+                    Text("LEFT / RIGHT TO MOVE   •   JUMP TO HOP")
+                        .font(.system(size: 9, weight: .bold)).tracking(1.1)
+                        .foregroundStyle(.white.opacity(0.58))
+                        .padding(.bottom, 12)
                 }
-                .padding(.horizontal, 16).padding(.bottom, 8)
-                Text("LEFT / RIGHT TO MOVE   •   JUMP TO HOP")
-                    .font(.system(size: 9, weight: .bold)).tracking(1.1).foregroundStyle(.white.opacity(0.58))
-                    .padding(.bottom, 12)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .frame(width: proxy.size.width, height: proxy.size.height)
         }
+        .ignoresSafeArea()
         .statusBarHidden()
         .preferredColorScheme(.dark)
     }
@@ -316,7 +344,7 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
             }
         }
 
-        let targetY = max(size.height / 2, player.position.y + size.height * 0.18)
+        let targetY = max(size.height * 0.50, player.position.y + size.height * 0.18)
         if targetY > cameraNode.position.y {
             cameraNode.position.y += (targetY - cameraNode.position.y) * 0.12
         }
