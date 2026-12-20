@@ -7,6 +7,7 @@ struct ContentView: View {
     @State private var best = UserDefaults.standard.integer(forKey: "neonrun.best")
     @State private var isRunning = false
     @State private var isGameOver = false
+    @State private var canRevive = true
     @State private var game = NeonScene(size: CGSize(width: 390, height: 700))
 
     var body: some View {
@@ -56,8 +57,25 @@ struct ContentView: View {
                             .foregroundStyle(Color(red: 0.96, green: 0.91, blue: 0.78))
                         Text(isGameOver ? "You reached \(score)m" : "Jump from platform to platform")
                             .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.78))
+                        if isGameOver && canRevive {
+                            Button {
+                                canRevive = false
+                                game.revive()
+                            } label: {
+                                Text("REVIVE • REWARDED AD")
+                                    .font(.system(size: 12, weight: .black)).tracking(0.7)
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 20).padding(.vertical, 11)
+                                    .background(Color(red: 0.35, green: 0.49, blue: 0.40), in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                            Text("AD PLACEHOLDER • VIDEO REWARD")
+                                .font(.system(size: 8, weight: .bold)).tracking(1)
+                                .foregroundStyle(.white.opacity(0.48))
+                        }
                         Button {
                             score = 0
+                            canRevive = true
                             game.start()
                         } label: {
                             Text(isGameOver ? "PLAY AGAIN" : "START GAME")
@@ -182,8 +200,10 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
     }
 
     private func makePlatform(x: CGFloat, y: CGFloat, width: CGFloat) {
+        let roll = Int.random(in: 0..<100)
+        let kind = roll < 18 ? "moving" : (roll < 34 ? "breakable" : (roll < 46 ? "booster" : "normal"))
         let platform = SKSpriteNode(texture: SpriteAssets.platform, size: CGSize(width: width, height: 22))
-        platform.name = "platform"
+        platform.name = "platform.\(kind)"
         platform.position = CGPoint(x: x, y: y)
         platform.zPosition = 2
         platform.physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: width, height: 12))
@@ -192,6 +212,33 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         platform.physicsBody?.categoryBitMask = platformCategory
         platform.physicsBody?.collisionBitMask = playerCategory
         platform.physicsBody?.contactTestBitMask = playerCategory
+        switch kind {
+        case "moving":
+            platform.color = SKColor(red: 0.48, green: 0.69, blue: 0.78, alpha: 1)
+            platform.colorBlendFactor = 0.72
+            let distance = min(75, max(28, size.width * 0.20))
+            let move = SKAction.sequence([
+                .moveBy(x: distance, y: 0, duration: 1.25),
+                .moveBy(x: -distance * 2, y: 0, duration: 2.5),
+                .moveBy(x: distance, y: 0, duration: 1.25)
+            ])
+            platform.run(.repeatForever(move))
+        case "breakable":
+            platform.color = SKColor(red: 0.77, green: 0.48, blue: 0.34, alpha: 1)
+            platform.colorBlendFactor = 0.68
+        case "booster":
+            platform.color = SKColor(red: 0.91, green: 0.68, blue: 0.39, alpha: 1)
+            platform.colorBlendFactor = 0.75
+            let arrow = SKLabelNode(text: "↑")
+            arrow.fontName = "AvenirNext-Heavy"
+            arrow.fontSize = 17
+            arrow.fontColor = .white
+            arrow.verticalAlignmentMode = .center
+            arrow.position = CGPoint(x: 0, y: 13)
+            platform.addChild(arrow)
+        default:
+            break
+        }
         addChild(platform)
     }
 
@@ -222,12 +269,24 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         }
     }
 
-    private func performJump() {
+    private func performJump(extraBoost: CGFloat = 0) {
         guard running, let body = player.physicsBody else { return }
         body.velocity.dy = 0
-        body.applyImpulse(CGVector(dx: 0, dy: 430))
+        body.applyImpulse(CGVector(dx: 0, dy: 385 + extraBoost))
         grounded = false
         jumpQueued = false
+    }
+
+    func revive() {
+        guard !running else { return }
+        running = true
+        grounded = false
+        jumpQueued = false
+        player.physicsBody?.isDynamic = true
+        player.position = CGPoint(x: size.width / 2, y: cameraNode.position.y + 55)
+        player.physicsBody?.velocity = CGVector(dx: 0, dy: 180)
+        makePlatform(x: size.width / 2, y: cameraNode.position.y + 20, width: 140)
+        NotificationCenter.default.post(name: .neonStarted, object: nil)
     }
 
     func steer(_ direction: CGFloat) {
@@ -274,11 +333,20 @@ final class NeonScene: SKScene, SKPhysicsContactDelegate {
         guard running else { return }
         let a = contact.bodyA.categoryBitMask
         let b = contact.bodyB.categoryBitMask
-        if (a == playerCategory && b == platformCategory) || (b == playerCategory && a == platformCategory) {
-            if (player.physicsBody?.velocity.dy ?? 0) <= 0 {
-                grounded = true
-                if jumpQueued { performJump() }
-            }
+        guard (a == playerCategory && b == platformCategory) || (b == playerCategory && a == platformCategory) else { return }
+        guard (player.physicsBody?.velocity.dy ?? 0) <= 0 else { return }
+        let platformBody = a == platformCategory ? contact.bodyA : contact.bodyB
+        guard let platform = platformBody.node else { return }
+        let isBooster = platform.name == "platform.booster"
+        let extra: CGFloat = isBooster ? 260 : (jumpQueued ? 150 : 0)
+        performJump(extraBoost: extra)
+        if platform.name == "platform.breakable" {
+            platform.run(.sequence([
+                .wait(forDuration: 0.12),
+                .fadeOut(withDuration: 0.12),
+                .removeFromParent()
+            ]))
+            platform.physicsBody = nil
         }
     }
 
