@@ -9,6 +9,7 @@
     "description": {
       "text": "Step into the hidden world of Veilreach."
     },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
