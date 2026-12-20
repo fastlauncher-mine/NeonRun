@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "text": "A Forest of Glass"
+    },
+    "description": {
+      "text": "Find the crystalline hush of Glassroot Grove."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "neonwilds:first_step",
+  "criteria": {
+    "found_grove": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "location": {
+          "biome": "neonwilds:glassroot_grove"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "found_grove"
+    ]
+  ]
+}

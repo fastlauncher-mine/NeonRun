@@ -1,0 +1,72 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.35,
+  "downfall": 0.9,
+  "effects": {
+    "water_color": "#3a6d4d",
+    "water_fog_color": "#261f26",
+    "grass_color": "#645c36",
+    "foliage_color": "#504735"
+  },
+  "attributes": {
+    "minecraft:visual/fog_color": "#716b54",
+    "minecraft:visual/sky_color": "#777759",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "type": "minecraft:bat",
+              "weight": 12,
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              }
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:witch",
+              "weight": 3,
+              "count": 1
+            },
+            {
+              "type": "minecraft:slime",
+              "weight": 4,
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}
